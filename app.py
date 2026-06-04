@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from html import escape
-import json
 import time
 from pathlib import Path
 
@@ -52,8 +51,8 @@ st.markdown(
             var(--paper);
     }
     .block-container {
-        padding-top: 1.1rem;
-        max-width: 1440px;
+        padding-top: 1.25rem;
+        max-width: 1180px;
     }
     h1, h2, h3 {
         color: var(--ink);
@@ -99,7 +98,7 @@ st.markdown(
         border-radius: 10px;
         background: linear-gradient(135deg, #001e60 0%, #003b88 48%, #005ca8 100%);
         color: #fff;
-        padding: 34px 36px 30px;
+        padding: 38px 38px 34px;
         border: 1px solid rgba(255,255,255,0.2);
         box-shadow: 0 24px 60px rgba(0, 30, 96, 0.24);
         margin-bottom: 18px;
@@ -134,7 +133,7 @@ st.markdown(
     .brand-hero h1 {
         color: #fff;
         margin: 0;
-        font-size: 3rem;
+        font-size: 2.75rem;
         line-height: 1.02;
         letter-spacing: 0;
     }
@@ -146,7 +145,7 @@ st.markdown(
     }
     .hero-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.7fr);
+        grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
         gap: 24px;
         align-items: end;
         position: relative;
@@ -201,8 +200,20 @@ st.markdown(
         color: #fff;
         padding: 6px 10px;
         border-radius: 999px;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         font-weight: 700;
+    }
+    .quiet-panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+        box-shadow: 0 14px 34px rgba(0, 30, 96, 0.07);
+    }
+    .helper-note {
+        color: var(--muted);
+        font-size: 0.9rem;
+        line-height: 1.45;
     }
     .section-title {
         display: flex;
@@ -214,14 +225,14 @@ st.markdown(
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 12px;
-        margin: 12px 0 18px;
+        margin: 8px 0 18px;
     }
     .demo-card {
         background: #fff;
         border: 1px solid var(--line);
         border-radius: 8px;
         padding: 15px;
-        min-height: 128px;
+        min-height: 108px;
         box-shadow: 0 14px 34px rgba(0, 30, 96, 0.08);
         position: relative;
         overflow: hidden;
@@ -248,7 +259,7 @@ st.markdown(
     }
     .source-strip {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
         margin-top: 10px;
     }
@@ -293,6 +304,31 @@ st.markdown(
         color: var(--muted);
         font-size: 0.78rem;
         margin-top: 5px;
+    }
+    .review-row {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 13px 14px;
+        margin: 0 0 12px;
+        box-shadow: 0 10px 22px rgba(0,30,96,0.045);
+    }
+    .review-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: flex-start;
+        margin-bottom: 8px;
+    }
+    .review-question {
+        color: var(--ink);
+        font-weight: 850;
+        line-height: 1.25;
+    }
+    .review-source {
+        color: var(--muted);
+        font-size: 0.8rem;
+        margin: 4px 0 0;
     }
     .answer-value {
         color: var(--ink);
@@ -506,26 +542,25 @@ st.markdown(
         font-size: 1.28rem;
     }
     .agent-console {
-        background: rgba(2, 9, 22, 0.78);
-        border: 1px solid rgba(0, 163, 224, 0.24);
+        background: rgba(255,255,255,0.08);
+        border: 1px solid rgba(255,255,255,0.16);
         border-radius: 8px;
         padding: 14px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
         min-height: 250px;
-        box-shadow: inset 0 0 28px rgba(0, 163, 224, 0.08);
+        box-shadow: inset 0 0 28px rgba(255,255,255,0.04);
     }
     .agent-line {
         display: flex;
         gap: 10px;
-        padding: 6px 0;
+        padding: 9px 0;
         border-bottom: 1px solid rgba(255,255,255,0.06);
         color: #dff5ff;
-        font-size: 0.86rem;
+        font-size: 0.9rem;
     }
     .agent-status {
         color: var(--aldi-yellow);
         font-weight: 900;
-        min-width: 88px;
+        min-width: 78px;
     }
     .agent-done {
         color: #7ff0a4;
@@ -541,7 +576,7 @@ st.markdown(
     }
     .agent-stage {
         display: grid;
-        grid-template-columns: minmax(0, 1.5fr) minmax(360px, 0.75fr);
+        grid-template-columns: minmax(0, 1.45fr) minmax(310px, 0.7fr);
         gap: 16px;
         margin-top: 14px;
     }
@@ -564,7 +599,7 @@ st.markdown(
         border: 1px solid rgba(255,255,255,0.18);
         border-radius: 10px;
         box-shadow: 0 18px 52px rgba(0,0,0,0.25);
-        min-height: 620px;
+        min-height: 560px;
     }
     .mock-browser-bar {
         display: flex;
@@ -612,7 +647,7 @@ st.markdown(
     .mock-content {
         display: grid;
         grid-template-columns: 220px 1fr;
-        min-height: 532px;
+        min-height: 472px;
         background: #f5f7fa;
     }
     .mock-sidebar {
@@ -666,14 +701,14 @@ st.markdown(
     .mock-fields {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 9px;
     }
     .mock-field {
         background: #fff;
         border: 1px solid #d8e2ef;
         border-radius: 8px;
         padding: 10px;
-        min-height: 86px;
+        min-height: 78px;
         box-shadow: 0 8px 18px rgba(24,39,75,0.04);
     }
     .mock-field.active {
@@ -687,7 +722,7 @@ st.markdown(
         font-weight: 850;
         letter-spacing: 0.04em;
         margin-bottom: 6px;
-        min-height: 28px;
+        min-height: 22px;
     }
     .mock-value {
         border: 1px solid #ccd8e8;
@@ -695,7 +730,7 @@ st.markdown(
         border-radius: 6px;
         color: #172033;
         padding: 8px 9px;
-        min-height: 37px;
+        min-height: 34px;
         font-size: 0.84rem;
         font-weight: 750;
         white-space: nowrap;
@@ -808,6 +843,14 @@ st.markdown(
         padding: 14px;
         box-shadow: 0 14px 32px rgba(0,30,96,0.09);
     }
+    .success-panel {
+        background: linear-gradient(135deg, rgba(15,123,61,0.12), rgba(0,163,224,0.1));
+        border: 1px solid rgba(15,123,61,0.24);
+        border-radius: 8px;
+        padding: 16px;
+        color: #17412a;
+        font-weight: 800;
+    }
     .receipt-title {
         color: var(--muted);
         text-transform: uppercase;
@@ -843,10 +886,10 @@ st.markdown(
         <div>
           <div class="brand-kicker">Supplier onboarding made easier</div>
           <h1>Supplier Onboarding Assistant</h1>
-          <p>Upload the documents you already have. The assistant prepares your supplier questionnaire, shows where each answer came from, and lets you review everything before sending it on.</p>
+          <p>Upload the documents you already have. The assistant prepares your onboarding answers, highlights anything that needs attention, and lets you confirm everything before it is sent on.</p>
           <div class="brand-pill-row">
             <div class="brand-pill">Less re-keying</div>
-            <div class="brand-pill">Sources shown clearly</div>
+            <div class="brand-pill">Evidence kept with answers</div>
             <div class="brand-pill">You stay in control</div>
             <div class="brand-pill">Ready for Ariba</div>
           </div>
@@ -855,8 +898,8 @@ st.markdown(
           <div class="hero-panel-title">Your submission journey</div>
           <div class="hero-flow">
             <div class="hero-flow-step">Upload documents <span>01</span></div>
-            <div class="hero-flow-step">Answers are prepared <span>02</span></div>
-            <div class="hero-flow-step">Review and confirm <span>03</span></div>
+            <div class="hero-flow-step">Assistant prepares answers <span>02</span></div>
+            <div class="hero-flow-step">You check exceptions <span>03</span></div>
             <div class="hero-flow-step">Send to Ariba <span>04</span></div>
           </div>
         </div>
@@ -949,15 +992,23 @@ def source_strip(extractions: list) -> None:
     st.markdown(f"<div class='source-strip'>{''.join(cards)}</div>", unsafe_allow_html=True)
 
 
+def document_summary(extractions: list) -> None:
+    st.markdown("<div class='quiet-panel'>", unsafe_allow_html=True)
+    st.markdown("**Documents used for your draft**")
+    st.caption("These files were read to prepare your answers. You do not need to review every extracted line.")
+    source_strip(extractions)
+    st.markdown("</div>", unsafe_allow_html=True)
+
+
 def answer_preview_card(answer) -> None:
     value = escape(answer.proposed_answer or "Missing - supplier review required")
-    source = escape(f"{answer.source_document} {answer.source_location}".strip() or "No source found")
+    source = escape(answer.source_document or "No source found")
     st.markdown(
         f"""
         <div class="answer-card">
           <div class="answer-question">{escape(answer.question_text)} {confidence_badge(answer.confidence)}</div>
           <div class="answer-value">{value}</div>
-          <div class="answer-meta">{source}</div>
+          <div class="answer-meta">Evidence: {source}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -966,12 +1017,12 @@ def answer_preview_card(answer) -> None:
 
 def priority_card(answer, kind: str) -> str:
     value = escape(answer.proposed_answer or "No answer found yet")
-    source = escape(f"{answer.source_document} {answer.source_location}".strip() or "Needs your input")
+    source = escape(answer.source_document or "Needs your input")
     return f"""
     <div class="priority-card {kind}">
       <div class="priority-question">{escape(answer.question_text)}</div>
       <div class="priority-answer">{value}</div>
-      <div class="priority-source">{source}</div>
+      <div class="priority-source">Evidence: {source}</div>
     </div>
     """
 
@@ -1123,7 +1174,7 @@ def video_console_html(steps: list[dict], completed_count: int) -> str:
     lines = []
     for index, step in enumerate(steps):
         done = index < completed_count
-        status = "Complete" if done else "Next"
+        status = "Done" if done else "Next"
         status_class = "agent-done" if done else ""
         lines.append(
             f"""
@@ -1144,18 +1195,18 @@ def render_agent_shell(pack, submission_id: str, path: Path) -> None:
     st.markdown(
         f"""
         <div class="agent-shell">
-          <h3>Sending your answers to Ariba</h3>
-          <div class="agent-subtitle">The assistant checks your confirmation, opens the supplier questionnaire, fills your reviewed answers, links sources, and creates a submission receipt.</div>
+          <h3>Sending your confirmed answers</h3>
+          <div class="agent-subtitle">A guided handoff places your reviewed answers into the supplier questionnaire and creates a receipt for your records.</div>
           <div class="handoff-map">
-            <div class="handoff-node"><strong>Your documents</strong><span>Profile, product, certificate, and insurance details stay linked to the answers they support.</span></div>
-            <div class="handoff-node"><strong>Reviewed answers</strong><span>{answered_count} answers have been checked and prepared with source references.</span></div>
-            <div class="handoff-node"><strong>Ariba questionnaire</strong><span>The assistant places your answers into the supplier onboarding form and creates a receipt.</span></div>
+            <div class="handoff-node"><strong>Your documents</strong><span>Your supplier files stay attached as supporting evidence.</span></div>
+            <div class="handoff-node"><strong>Confirmed answers</strong><span>{answered_count} answers are ready after your review.</span></div>
+            <div class="handoff-node"><strong>Supplier questionnaire</strong><span>The handoff prepares the questionnaire record and receipt.</span></div>
           </div>
           <div class="agent-grid">
             <div class="agent-stat"><span>Destination</span><strong>Ariba</strong></div>
             <div class="agent-stat"><span>Answers</span><strong>{answered_count}</strong></div>
-            <div class="agent-stat"><span>Evidence links</span><strong>{evidence_count}</strong></div>
-            <div class="agent-stat"><span>Reviewed fields</span><strong>{reviewed_count}</strong></div>
+            <div class="agent-stat"><span>Evidence</span><strong>{evidence_count}</strong></div>
+            <div class="agent-stat"><span>Checked</span><strong>{reviewed_count}</strong></div>
           </div>
         </div>
         """,
@@ -1171,8 +1222,8 @@ def render_agent_shell(pack, submission_id: str, path: Path) -> None:
         st.markdown(
             """
             <div class="agent-done-card">
-              <strong>Preview environment</strong><br>
-              This preview shows how the submission would work. No live SAP system is contacted from this screen.
+              <strong>Preview handoff</strong><br>
+              This screen shows the handoff pattern. It does not contact a live SAP system.
             </div>
             """,
             unsafe_allow_html=True,
@@ -1199,7 +1250,7 @@ def render_agent_shell(pack, submission_id: str, path: Path) -> None:
         console.markdown(video_console_html(steps, completed_steps), unsafe_allow_html=True)
         progress.progress(frame_index / len(timeline))
         time.sleep(pause)
-    st.success(f"Submission package completed: {submission_id}")
+    st.success(f"Submission receipt created: {submission_id}")
     receipt_col, file_col = st.columns([1, 2])
     with receipt_col:
         st.markdown(
@@ -1212,10 +1263,14 @@ def render_agent_shell(pack, submission_id: str, path: Path) -> None:
             unsafe_allow_html=True,
         )
     with file_col:
-        st.caption("A receipt file was created for your records.")
-        st.code(str(path))
-    with st.expander("View submission receipt details", expanded=False):
-        st.json(json.loads(path.read_text(encoding="utf-8")), expanded=False)
+        st.markdown(
+            """
+            <div class="success-panel">
+              Your confirmed answers have been packaged with evidence and an audit receipt. You can download the records below for your own files.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
 
 init_state()
@@ -1224,10 +1279,10 @@ questionnaire = load_questionnaire(QUESTIONNAIRE_PATH)
 st.markdown(
     """
     <div class="demo-band">
-      <div class="demo-card" style="--accent:#001e60"><div class="demo-card-title">Stop typing the same data twice</div><div class="demo-card-text">Use the spreadsheets, certificates, and product documents you already maintain.</div></div>
-      <div class="demo-card" style="--accent:#00a3e0"><div class="demo-card-title">See where answers came from</div><div class="demo-card-text">Every prepared answer points back to a document, sheet, row, page, or source note.</div></div>
-      <div class="demo-card" style="--accent:#f39200"><div class="demo-card-title">Review before anything is sent</div><div class="demo-card-text">You can edit answers and confirm accuracy before preparing the submission.</div></div>
-      <div class="demo-card" style="--accent:#e30613"><div class="demo-card-title">Stay responsible, stay in control</div><div class="demo-card-text">The assistant helps with preparation. You make the final confirmation.</div></div>
+      <div class="demo-card" style="--accent:#001e60"><div class="demo-card-title">Use your existing files</div><div class="demo-card-text">Upload supplier profiles, certificates, insurance notes, product specs, spreadsheets, or PDFs.</div></div>
+      <div class="demo-card" style="--accent:#00a3e0"><div class="demo-card-title">Answers are prepared</div><div class="demo-card-text">The assistant drafts the questionnaire and keeps evidence alongside each answer.</div></div>
+      <div class="demo-card" style="--accent:#f39200"><div class="demo-card-title">Only review what matters</div><div class="demo-card-text">Missing and uncertain answers are brought to the top so you can finish faster.</div></div>
+      <div class="demo-card" style="--accent:#e30613"><div class="demo-card-title">You confirm accuracy</div><div class="demo-card-text">Nothing is sent until you review, edit, and confirm the information.</div></div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -1237,12 +1292,12 @@ section_title(1, "Upload Your Documents")
 with st.container():
     upload_col, action_col = st.columns([2, 1])
     with upload_col:
-        uploaded_files = st.file_uploader("Upload supplier documents", type=["pdf", "xlsx", "csv", "txt"], accept_multiple_files=True)
+        uploaded_files = st.file_uploader("Add your files", type=["pdf", "xlsx", "csv", "txt"], accept_multiple_files=True)
         include_samples = st.checkbox("Use example supplier documents", value=True)
     with action_col:
         st.markdown("<br>", unsafe_allow_html=True)
         process_clicked = st.button("Prepare My Answers", type="primary", use_container_width=True)
-        st.caption("PDF, Excel, CSV, and TXT are supported.")
+        st.caption("Supported files: PDF, Excel, CSV, and TXT.")
     if process_clicked:
         if not uploaded_files and not include_samples:
             st.warning("Upload at least one document or use the included sample documents.")
@@ -1268,27 +1323,8 @@ if st.session_state.extractions:
 
     section_title(2, "What Needs Your Attention")
     review_priority_board(st.session_state.proposals)
-    evidence_rows = []
-    for doc in st.session_state.extractions:
-        for item in doc.items:
-            evidence_rows.append({
-                "document": item.source_document,
-                "key": item.key,
-                "value": item.value,
-                "source": item.source_location,
-                "confidence": item.confidence,
-            })
-    with st.expander("Files and source details", expanded=False):
-        source_strip(st.session_state.extractions)
-        st.subheader("Source details")
-        source_df = pd.DataFrame(evidence_rows).rename(columns={
-            "document": "Document",
-            "key": "Information found",
-            "value": "Value",
-            "source": "Location",
-            "confidence": "Confidence",
-        })
-        st.dataframe(source_df, use_container_width=True, hide_index=True)
+    with st.expander("Documents used", expanded=False):
+        document_summary(st.session_state.extractions)
 
 if st.session_state.proposals:
     section_title(3, "Prepared Answers")
@@ -1297,32 +1333,41 @@ if st.session_state.proposals:
     for index, answer in enumerate(preview_answers):
         with card_cols[index % 3]:
             answer_preview_card(answer)
-    draft_rows = [
-        {
-            "Question": proposal.question_text,
-            "Prepared answer": proposal.proposed_answer,
-            "Confidence": proposal.confidence,
-            "Source": f"{proposal.source_document} {proposal.source_location}".strip(),
-            "Review": "Needs review" if proposal.requires_supplier_review else "Ready",
-        }
-        for proposal in st.session_state.proposals
-    ]
-    with st.expander("View all prepared answers", expanded=False):
-        st.dataframe(pd.DataFrame(draft_rows), use_container_width=True, hide_index=True)
+    with st.expander("View more prepared answers", expanded=False):
+        extra_answers = [answer for answer in st.session_state.proposals if answer.proposed_answer][6:18]
+        if extra_answers:
+            extra_cols = st.columns(2)
+            for index, answer in enumerate(extra_answers):
+                with extra_cols[index % 2]:
+                    answer_preview_card(answer)
+        else:
+            st.caption("No additional prepared answers yet.")
 
     section_title(4, "Review And Edit")
     sections = sectioned_answers(questionnaire, st.session_state.proposals)
     for section, proposals in sections.items():
         with st.expander(section, expanded=section in {"Supplier legal entity", "Tax/VAT", "Product information"}):
             for proposal in proposals:
-                st.markdown(f"**{proposal.question_text}**  {confidence_badge(proposal.confidence)}", unsafe_allow_html=True)
-                st.caption(f"Source: {proposal.source_document or 'missing'} {proposal.source_location or ''} | {proposal.reasoning_short}")
+                st.markdown(
+                    f"""
+                    <div class="review-row">
+                      <div class="review-top">
+                        <div>
+                          <div class="review-question">{escape(proposal.question_text)}</div>
+                          <div class="review-source">Evidence: {escape(proposal.source_document or 'Needs your answer')}</div>
+                        </div>
+                        <div>{confidence_badge(proposal.confidence)}</div>
+                      </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
                 st.session_state.final_answers[proposal.field_id] = st.text_input(
-                    "Reviewed answer",
+                    "Your answer",
                     value=st.session_state.final_answers.get(proposal.field_id, proposal.proposed_answer),
                     key=f"answer_{proposal.field_id}",
                     label_visibility="collapsed",
                 )
+                st.markdown("</div>", unsafe_allow_html=True)
 
     section_title(5, "Attestation")
     attested_by = st.text_input("Your name", value=st.session_state.get("attested_by", "Supplier Reviewer"))
