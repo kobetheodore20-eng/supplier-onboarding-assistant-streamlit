@@ -4,7 +4,6 @@ from html import escape
 import time
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
 
 from src.extractors.file_extractor import extract_file, extract_path
