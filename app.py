@@ -12,6 +12,7 @@ from src.extractors.file_extractor import extract_file, extract_path
 from src.mapping.llm_extractor import maybe_extract_with_openai
 from src.mapping.mapper import build_canonical_data, map_to_questionnaire, sectioned_answers
 from src.models.schemas import load_questionnaire
+from src.sample_data import ensure_sample_documents
 from src.submission.answer_pack import (
     ATTESTATION_TEXT,
     answer_pack_json_bytes,
@@ -25,6 +26,7 @@ from src.submission.answer_pack import (
 ROOT = Path(__file__).parent
 QUESTIONNAIRE_PATH = ROOT / "data/questionnaires/ariba_supplier_onboarding_v1.json"
 SAMPLE_DIR = ROOT / "sample_documents"
+ensure_sample_documents(SAMPLE_DIR)
 
 
 st.set_page_config(page_title="Supplier Onboarding Assistant", page_icon="SA", layout="wide")

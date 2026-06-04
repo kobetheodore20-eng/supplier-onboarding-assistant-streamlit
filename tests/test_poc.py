@@ -7,12 +7,14 @@ import pytest
 from src.extractors.file_extractor import extract_path
 from src.mapping.mapper import build_canonical_data, map_to_questionnaire
 from src.models.schemas import load_questionnaire
+from src.sample_data import ensure_sample_documents
 from src.submission.answer_pack import build_answer_pack, build_mock_agent_run, simulate_ariba_submission
 
 
 ROOT = Path(__file__).resolve().parents[1]
 QUESTIONNAIRE = ROOT / "data/questionnaires/ariba_supplier_onboarding_v1.json"
 SAMPLES = ROOT / "sample_documents"
+ensure_sample_documents(SAMPLES)
 
 
 def test_questionnaire_schema_loading():
