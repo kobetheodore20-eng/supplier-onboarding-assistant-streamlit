@@ -1,0 +1,6 @@
+Insurance Provider: Demo Mutual Insurance SE
+Policy Number: FAKE-PLI-778899
+Coverage Amount: EUR 5,000,000
+Policy Expiry: 2027-01-31
+Insured party: Nordstern Foods GmbH
+Coverage type: Product liability insurance for grocery products.
