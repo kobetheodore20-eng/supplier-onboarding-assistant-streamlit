@@ -14,7 +14,6 @@ from src.sample_data import ensure_sample_documents
 from src.submission.answer_pack import (
     ATTESTATION_TEXT,
     answer_pack_json_bytes,
-    build_mock_agent_run,
     build_answer_pack,
     review_summary_csv_text,
     simulate_ariba_submission,
@@ -540,7 +539,7 @@ st.markdown(
         margin-top: 5px;
         font-size: 1.28rem;
     }
-    .agent-console {
+    .handoff-progress {
         background: rgba(255,255,255,0.08);
         border: 1px solid rgba(255,255,255,0.16);
         border-radius: 8px;
@@ -548,21 +547,44 @@ st.markdown(
         min-height: 250px;
         box-shadow: inset 0 0 28px rgba(255,255,255,0.04);
     }
-    .agent-line {
-        display: flex;
-        gap: 10px;
-        padding: 9px 0;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-        color: #dff5ff;
-        font-size: 0.9rem;
+    .handoff-step-card {
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(255,255,255,0.075);
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 10px;
     }
-    .agent-status {
-        color: var(--aldi-yellow);
+    .handoff-step-card.active {
+        background: rgba(0,163,224,0.18);
+        border-color: rgba(0,163,224,0.42);
+        box-shadow: 0 0 0 3px rgba(0,163,224,0.12);
+    }
+    .handoff-step-card.done {
+        background: rgba(15,123,61,0.16);
+        border-color: rgba(127,240,164,0.34);
+    }
+    .handoff-step-title {
+        color: #fff;
         font-weight: 900;
-        min-width: 78px;
+        font-size: 0.92rem;
     }
-    .agent-done {
-        color: #7ff0a4;
+    .handoff-step-text {
+        color: #cde4f8;
+        margin-top: 4px;
+        font-size: 0.82rem;
+        line-height: 1.35;
+    }
+    .handoff-step-tag {
+        display: inline-block;
+        color: #001e60;
+        background: #ffde00;
+        border-radius: 999px;
+        padding: 3px 8px;
+        margin-bottom: 8px;
+        font-size: 0.68rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
     }
     .agent-warning {
         margin-top: 12px;
@@ -1054,24 +1076,6 @@ def review_priority_board(proposals: list) -> None:
     st.markdown(html, unsafe_allow_html=True)
 
 
-def agent_console_html(steps: list[dict], completed_count: int) -> str:
-    lines = []
-    for index, step in enumerate(steps):
-        done = index < completed_count
-        status_class = "agent-done" if done else ""
-        status = "DONE" if done else "WAITING"
-        detail = step["detail"] if done else step["step"]
-        lines.append(
-            f"""
-            <div class="agent-line">
-              <span class="agent-status {status_class}">{status}</span>
-              <span>{detail}</span>
-            </div>
-            """
-        )
-    return f"<div class='agent-console'>{''.join(lines)}</div>"
-
-
 def demo_answer_fields(pack) -> list:
     preferred_ids = [
         "legal.company_name",
@@ -1169,28 +1173,40 @@ def mock_ariba_screen_html(pack, filled_count: int, submission_id: str, phase: s
     """
 
 
-def video_console_html(steps: list[dict], completed_count: int) -> str:
-    lines = []
-    for index, step in enumerate(steps):
-        done = index < completed_count
-        status = "Done" if done else "Next"
-        status_class = "agent-done" if done else ""
-        lines.append(
+def handoff_progress_html(active_index: int) -> str:
+    steps = [
+        ("Review confirmed", "Your attestation and final answers are checked before the handoff starts."),
+        ("Answers placed", "Reviewed supplier details are entered into the onboarding questionnaire."),
+        ("Evidence linked", "Supporting documents stay attached to the answers they support."),
+        ("Receipt created", "A submission receipt is prepared for your records."),
+    ]
+    cards = []
+    for index, (title, text) in enumerate(steps):
+        if index < active_index:
+            state = "done"
+            tag = "Complete"
+        elif index == active_index:
+            state = "active"
+            tag = "In progress"
+        else:
+            state = ""
+            tag = "Next"
+        cards.append(
             f"""
-            <div class="agent-line">
-              <span class="agent-status {status_class}">{status}</span>
-              <span>{step['detail'] if done else step['step']}</span>
+            <div class="handoff-step-card {state}">
+              <div class="handoff-step-tag">{tag}</div>
+              <div class="handoff-step-title">{title}</div>
+              <div class="handoff-step-text">{text}</div>
             </div>
             """
         )
-    return f"<div class='agent-console'>{''.join(lines)}</div>"
+    return f"<div class='handoff-progress'>{''.join(cards)}</div>"
 
 
 def render_agent_shell(pack, submission_id: str, path: Path) -> None:
     answered_count = len([answer for answer in pack.answers if answer.final_answer])
     evidence_count = len([answer for answer in pack.answers if answer.source_document])
     reviewed_count = len([answer for answer in pack.answers if answer.requires_supplier_review])
-    steps = build_mock_agent_run(pack, submission_id)
     st.markdown(
         f"""
         <div class="agent-shell">
@@ -1217,7 +1233,7 @@ def render_agent_shell(pack, submission_id: str, path: Path) -> None:
     with screen_col:
         screen = st.empty()
     with console_col:
-        console = st.empty()
+        progress_cards = st.empty()
         st.markdown(
             """
             <div class="agent-done-card">
@@ -1231,22 +1247,22 @@ def render_agent_shell(pack, submission_id: str, path: Path) -> None:
 
     demo_fields = demo_answer_fields(pack)
     timeline = [
-        ("login", 0, 1, 0.8),
-        ("filling", 1, 2, 0.42),
-        ("filling", 2, 3, 0.42),
-        ("filling", 3, 4, 0.42),
-        ("filling", 4, 5, 0.42),
-        ("filling", 5, 5, 0.42),
-        ("filling", 6, 6, 0.42),
-        ("filling", 7, 6, 0.42),
-        ("filling", min(8, len(demo_fields)), 7, 0.42),
-        ("filling", len(demo_fields), 7, 0.42),
-        ("validate", len(demo_fields), 8, 0.85),
-        ("submit", len(demo_fields), len(steps), 0.85),
+        ("login", 0, 0, 0.8),
+        ("filling", 1, 1, 0.42),
+        ("filling", 2, 1, 0.42),
+        ("filling", 3, 1, 0.42),
+        ("filling", 4, 1, 0.42),
+        ("filling", 5, 1, 0.42),
+        ("filling", 6, 1, 0.42),
+        ("filling", 7, 2, 0.42),
+        ("filling", min(8, len(demo_fields)), 2, 0.42),
+        ("filling", len(demo_fields), 2, 0.42),
+        ("validate", len(demo_fields), 3, 0.85),
+        ("submit", len(demo_fields), 4, 0.85),
     ]
-    for frame_index, (phase, filled_count, completed_steps, pause) in enumerate(timeline, start=1):
+    for frame_index, (phase, filled_count, active_step, pause) in enumerate(timeline, start=1):
         screen.markdown(mock_ariba_screen_html(pack, filled_count, submission_id, phase), unsafe_allow_html=True)
-        console.markdown(video_console_html(steps, completed_steps), unsafe_allow_html=True)
+        progress_cards.markdown(handoff_progress_html(active_step), unsafe_allow_html=True)
         progress.progress(frame_index / len(timeline))
         time.sleep(pause)
     st.success(f"Submission receipt created: {submission_id}")
