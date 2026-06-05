@@ -26,7 +26,7 @@ SAMPLE_DIR = ROOT / "sample_documents"
 ensure_sample_documents(SAMPLE_DIR)
 
 
-st.set_page_config(page_title="Supplier Onboarding Assistant", page_icon="SA", layout="wide")
+st.set_page_config(page_title="ALDI Supplier Assistant", page_icon="SA", layout="wide")
 
 st.markdown(
     """
@@ -41,11 +41,11 @@ st.markdown(
         --ink: #162033;
         --muted: #64748b;
         --line: #d7dfeb;
-        --paper: #f6f8fb;
+        --paper: #eceff3;
     }
     .stApp {
         background:
-            linear-gradient(180deg, rgba(0, 30, 96, 0.05), rgba(255,255,255,0) 320px),
+            linear-gradient(180deg, rgba(0, 30, 96, 0.06), rgba(255,255,255,0) 340px),
             var(--paper);
     }
     .block-container {
@@ -57,7 +57,7 @@ st.markdown(
         letter-spacing: 0;
     }
     div[data-testid="stHeader"] {
-        background: rgba(246, 248, 251, 0.88);
+        background: rgba(236, 239, 243, 0.9);
         backdrop-filter: blur(14px);
     }
     div[data-testid="stExpander"] {
@@ -94,7 +94,9 @@ st.markdown(
         position: relative;
         overflow: hidden;
         border-radius: 10px;
-        background: linear-gradient(135deg, #001e60 0%, #003b88 48%, #005ca8 100%);
+        background:
+            linear-gradient(135deg, rgba(0,30,96,0.96) 0%, rgba(0,59,136,0.96) 48%, rgba(0,92,168,0.96) 100%),
+            radial-gradient(circle at top right, rgba(0,163,224,0.28), transparent 34%);
         color: #fff;
         padding: 38px 38px 34px;
         border: 1px solid rgba(255,255,255,0.2);
@@ -127,6 +129,56 @@ st.markdown(
         text-transform: uppercase;
         letter-spacing: 0.08em;
         margin-bottom: 8px;
+    }
+    .aldi-brand-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 18px;
+    }
+    .aldi-logo {
+        width: 126px;
+        height: 92px;
+        border-radius: 10px;
+        background: #001e60;
+        border: 4px solid #ffffff;
+        box-shadow: 0 18px 36px rgba(0,0,0,0.22);
+        overflow: hidden;
+        display: grid;
+        grid-template-rows: 10px 1fr;
+        flex: 0 0 auto;
+    }
+    .aldi-logo-bars {
+        display: grid;
+        grid-template-columns: 24% 28% 20% 28%;
+    }
+    .aldi-logo-bars span:nth-child(1) { background: var(--aldi-red); }
+    .aldi-logo-bars span:nth-child(2) { background: var(--aldi-orange); }
+    .aldi-logo-bars span:nth-child(3) { background: var(--aldi-yellow); }
+    .aldi-logo-bars span:nth-child(4) { background: var(--aldi-sky); }
+    .aldi-logo-body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        font-size: 2.15rem;
+        font-weight: 950;
+        letter-spacing: 0.03em;
+        border: 3px solid #00a3e0;
+        border-top: 0;
+        margin: 0 7px 7px;
+    }
+    .aldi-lockup-title {
+        color: #ffffff;
+        font-weight: 900;
+        font-size: 1.05rem;
+        line-height: 1.2;
+    }
+    .aldi-lockup-subtitle {
+        color: #bfefff;
+        font-size: 0.82rem;
+        font-weight: 750;
+        margin-top: 3px;
     }
     .brand-hero h1 {
         color: #fff;
@@ -888,6 +940,9 @@ st.markdown(
     @media (max-width: 760px) {
         .brand-hero { padding: 24px 20px; }
         .brand-hero h1 { font-size: 2rem; }
+        .aldi-brand-row { align-items: flex-start; gap: 12px; }
+        .aldi-logo { width: 96px; height: 74px; }
+        .aldi-logo-body { font-size: 1.55rem; }
         .agent-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .agent-stage { grid-template-columns: 1fr; }
         .mock-content { grid-template-columns: 1fr; }
@@ -905,8 +960,18 @@ st.markdown(
     <div class="brand-hero">
       <div class="hero-grid">
         <div>
-          <div class="brand-kicker">Supplier onboarding made easier</div>
-          <h1>Supplier Onboarding Assistant</h1>
+          <div class="aldi-brand-row">
+            <div class="aldi-logo" aria-label="ALDI">
+              <div class="aldi-logo-bars"><span></span><span></span><span></span><span></span></div>
+              <div class="aldi-logo-body">ALDI</div>
+            </div>
+            <div>
+              <div class="brand-kicker">Supplier onboarding made easier</div>
+              <div class="aldi-lockup-title">ALDI Supplier Portal</div>
+              <div class="aldi-lockup-subtitle">Document-assisted onboarding</div>
+            </div>
+          </div>
+          <h1>ALDI Supplier Assistant</h1>
           <p>Upload the documents you already have. The assistant prepares your onboarding answers, highlights anything that needs attention, and lets you confirm everything before it is sent on.</p>
           <div class="brand-pill-row">
             <div class="brand-pill">Less re-keying</div>
